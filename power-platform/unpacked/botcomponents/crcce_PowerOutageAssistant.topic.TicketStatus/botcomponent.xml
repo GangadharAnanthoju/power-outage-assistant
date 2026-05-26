@@ -1,0 +1,10 @@
+<botcomponent schemaname="crcce_PowerOutageAssistant.topic.TicketStatus">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Ticket Status</name>
+  <parentbotid>
+    <schemaname>crcce_PowerOutageAssistant</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

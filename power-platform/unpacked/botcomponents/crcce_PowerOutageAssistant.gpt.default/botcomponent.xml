@@ -1,0 +1,11 @@
+<botcomponent schemaname="crcce_PowerOutageAssistant.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Power Outage Assistant helps utility customers and call-center agents check outage status, report power outages, check ticket status, and escalate electrical safety emergencies.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Power Outage Assistant</name>
+  <parentbotid>
+    <schemaname>crcce_PowerOutageAssistant</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,49 @@
+kind: AdaptiveDialog
+modelDescription: Use this topic when the user wants to check the status of an existing outage ticket, asks for an update on a previously reported outage, provides a ticket number, or asks what is happening with their outage report. This topic collects the ticket number and optional verification information before calling the ticket status flow.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: question_YkPbMU
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varTicketNumber
+      prompt: I can check the status of an existing outage ticket. Please provide your ticket number.
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_n6jFlG
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varTicketVerificationInput
+      prompt: For verification, please provide the phone number or account number associated with the ticket.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_By7KQR
+      input:
+        binding:
+          text: =Topic.varTicketNumber
+          text_1: =Topic.varTicketVerificationInput
+
+      output:
+        binding:
+          crewstatus: Topic.crewStatus
+          lastupdate: Topic.lastUpdate
+          responsemessage: Topic.responseMessage
+          restorationeta: Topic.restorationETA
+          ticketnumber: Topic.ticketNumber
+          ticketstatus: Topic.ticketStatus
+
+      flowId: 35ad0ccc-6358-f111-bec7-70a8a5b1b5bb
+
+    - kind: SendActivity
+      id: sendActivity_MybUD9
+      activity: "{Topic.responseMessage}"
+
+inputType: {}
+outputType: {}

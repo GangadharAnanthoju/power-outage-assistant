@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{2619d9e6-65cb-4562-9dcd-0789ded40ab4}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{3DC0C83D-2484-439B-BA08-D066F7CB5155}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{BF8B8D18-CDA5-4EB6-930F-9A57A8511CBD}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7EEC8F3C-3F78-40C5-BABD-5C0079677EC3}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="oa_escalationid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="oa_EscalationID" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7CE8AD88-845F-4120-A803-8B6C38220122}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0f166235-d752-41e6-92c0-81431c8131d8}">
+                        <labels>
+                          <label description="Ticket Number" languagecode="1033" />
+                        </labels>
+                        <control id="oa_ticketnumber" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_ticketnumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e79f46cc-e7a5-4068-90f7-a57654cc9d2a}">
+                        <labels>
+                          <label description="Escalation Type" languagecode="1033" />
+                        </labels>
+                        <control id="oa_escalationtype" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="oa_escalationtype" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6907f656-8a40-4279-8a29-3cae838c4431}">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="oa_priority" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="oa_priority" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d3420fe4-71f5-416e-88d8-ea8c3cde91a2}">
+                        <labels>
+                          <label description="Assigned Group" languagecode="1033" />
+                        </labels>
+                        <control id="oa_assignedgroup" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_assignedgroup" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3e642cf9-17f3-4436-807b-20747a4c8712}">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="oa_status" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="oa_status" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f4663522-7983-44d7-b078-97d4fdb9cb62}">
+                        <labels>
+                          <label description="Hazard Location" languagecode="1033" />
+                        </labels>
+                        <control id="oa_hazardlocation" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_hazardlocation" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fbadb58f-6dee-4822-a359-88ccb2eee262}">
+                        <labels>
+                          <label description="Phone Number" languagecode="1033" />
+                        </labels>
+                        <control id="oa_phonenumber" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_phonenumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2dd12eec-1b5c-4f2a-a96c-7e9cb41a1803}">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="oa_description" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="oa_description" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{880e84b7-13dd-4808-a685-92968a37f1ef}">
+                        <labels>
+                          <label description="Source" languagecode="1033" />
+                        </labels>
+                        <control id="oa_source" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_source" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

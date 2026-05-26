@@ -1,0 +1,128 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powervirtualagents": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedpowervirtualagents_6e8b3"
+        },
+        "api": {
+          "name": "shared_powervirtualagents"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "0cf56554-01c1-4d1b-92b4-7718cf120600"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "ticketNumber",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Existing outage ticket number provided by the user",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "verificationInput",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Phone number or account number used to verify the ticket lookup",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_powervirtualagents']['connectionId']"
+              }
+            },
+            "operationId": "PowerVirtualAgents",
+            "parameters": {}
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f3ca1454-97ac-4e16-ae81-2d7cdde3d826"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "ticketnumber": "@triggerBody()['text']",
+              "ticketstatus": "In Progress",
+              "crewstatus": "crewStatus",
+              "restorationeta": "Mock response - live ticket status API not connected yet",
+              "lastupdate": "Mock ticket status returned from PA_GetTicketStatus. Live ticketing API is not connected yet.",
+              "responsemessage": "Mock ticket status returned from PA_GetTicketStatus. Live ticket status API is not connected yet."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ticketnumber": {
+                  "title": "ticketNumber",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "ticketstatus": {
+                  "title": "ticketStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "crewstatus": {
+                  "title": "crewStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "restorationeta": {
+                  "title": "restorationETA",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "lastupdate": {
+                  "title": "lastUpdate",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "responsemessage": {
+                  "title": "responseMessage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

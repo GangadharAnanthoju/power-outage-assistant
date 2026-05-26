@@ -1,0 +1,38 @@
+kind: AdaptiveDialog
+modelDescription: Use this topic when the user asks to speak with a person, live agent, representative, customer support, call center, supervisor, or human support. This topic collects the reason for escalation and prepares a support handoff.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: question_9XIlzF
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varEscalationReason
+      prompt: I can help route this to support. Please briefly describe what you need help with.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_mcFvDg
+      input:
+        binding:
+          text: =Topic.varEscalationReason
+          text_1: webchat
+
+      output:
+        binding:
+          casenumber: Topic.caseNumber
+          escalationcreated: Topic.escalationCreated
+          handoffstatus: Topic.handoffStatus
+          responsemessage: Topic.responseMessage
+
+      flowId: 95e4d933-7058-f111-bec7-70a8a5b1b5bb
+
+    - kind: SendActivity
+      id: sendActivity_5p9hVV
+      activity: "{Topic.responseMessage}"
+
+inputType: {}
+outputType: {}

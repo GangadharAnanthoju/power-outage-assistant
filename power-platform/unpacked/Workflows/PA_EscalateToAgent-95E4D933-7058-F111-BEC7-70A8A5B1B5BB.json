@@ -1,0 +1,116 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powervirtualagents": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedpowervirtualagents_6e8b3"
+        },
+        "api": {
+          "name": "shared_powervirtualagents"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "9105df47-b4a9-415b-b221-4335f78f3e02"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text_1": {
+                  "title": "channel",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Source channel, such as web chat, Teams, mobile, or call center",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text": {
+                  "title": "escalationReason",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Source channel, such as web chat, Teams, mobile, or call center",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text_1",
+                "text"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_powervirtualagents']['connectionId']"
+              }
+            },
+            "operationId": "PowerVirtualAgents",
+            "parameters": {}
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e08e39f0-856b-4633-a57c-0dd51157b5dd"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "escalationcreated": "@{true}",
+              "casenumber": "MOCK-CASE-4001",
+              "handoffstatus": "Mock handoff only - live agent queue not connected yet",
+              "responsemessage": "Mock support escalation created by PA_EscalateToAgent. Reference number: MOCK-CASE-4001. Live agent handoff is not connected yet."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "escalationcreated": {
+                  "title": "escalationCreated",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "casenumber": {
+                  "title": "caseNumber",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "handoffstatus": {
+                  "title": "handoffStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "responsemessage": {
+                  "title": "responseMessage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{703902e6-5318-444b-80bc-653dd4c75c5c}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="oa_auditid" select="1" icon="1" preview="1">
+        <row name="result" id="oa_botauditlogid">
+          <cell name="oa_auditid" width="300" />
+          <cell name="oa_conversationid" width="150" />
+          <cell name="oa_topicname" width="150" />
+          <cell name="oa_flowname" width="150" />
+          <cell name="oa_eventtype" width="150" />
+          <cell name="oa_inputsummary" width="150" />
+          <cell name="oa_outputsummary" width="150" />
+          <cell name="oa_status" width="150" />
+          <cell name="oa_errormessage" width="150" />
+          <cell name="oa_source" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="oa_botauditlog">
+          <attribute name="oa_botauditlogid" />
+          <attribute name="oa_auditid" />
+          <attribute name="createdon" />
+          <order attribute="oa_auditid" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="oa_conversationid" />
+          <attribute name="oa_topicname" />
+          <attribute name="oa_flowname" />
+          <attribute name="oa_eventtype" />
+          <attribute name="oa_inputsummary" />
+          <attribute name="oa_outputsummary" />
+          <attribute name="oa_status" />
+          <attribute name="oa_errormessage" />
+          <attribute name="oa_source" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Bot Audit Logs" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

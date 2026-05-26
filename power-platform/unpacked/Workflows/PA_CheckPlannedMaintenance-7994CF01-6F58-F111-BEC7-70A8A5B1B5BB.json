@@ -1,0 +1,116 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powervirtualagents": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedpowervirtualagents_6e8b3"
+        },
+        "api": {
+          "name": "shared_powervirtualagents"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "3768ae65-bb85-4e13-b66d-9f8acc0d98f8"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "maintenanceLookupInput",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ZIP code or service address for planned maintenance lookup",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "channel",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Source channel, such as web chat, Teams, mobile, or call center",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_powervirtualagents']['connectionId']"
+              }
+            },
+            "operationId": "PowerVirtualAgents",
+            "parameters": {}
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f86e3cee-d29c-46d3-8b81-82e1c19aeca6"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "maintenancefound": "@{false}",
+              "maintenancestatus": "No planned maintenance found in mock data",
+              "scheduledwindow": "Mock response - planned maintenance data source not connected yet",
+              "responsemessage": "Mock planned maintenance response returned from PA_CheckPlannedMaintenance. Live planned maintenance data is not connected yet."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "maintenancefound": {
+                  "title": "maintenanceFound",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "maintenancestatus": {
+                  "title": "maintenanceStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "scheduledwindow": {
+                  "title": "scheduledWindow",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "responsemessage": {
+                  "title": "responseMessage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

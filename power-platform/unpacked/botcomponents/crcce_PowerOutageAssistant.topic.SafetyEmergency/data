@@ -1,0 +1,62 @@
+kind: AdaptiveDialog
+modelDescription: Use this topic when the user reports an electrical safety emergency or hazard, including downed wires, sparks, fire, smoke, burning smell, transformer explosion, tree on a power line, electrical shock risk, or any dangerous condition near electrical equipment. This topic provides immediate safety guidance, collects minimum location and contact information, and prepares a high-priority escalation.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SendActivity
+      id: sendActivity_Lji0ZC
+      activity: For your safety, stay at least 35 feet away from downed wires, sparks, smoke, fire, or damaged electrical equipment. Do not touch the wire, nearby objects, water, fences, or trees that may be in contact with the wire. If there is immediate danger, call 911 now.
+
+    - kind: Question
+      id: question_KBJFXq
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varHazardLocation
+      prompt: What is the location of the electrical hazard?
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_MupMZI
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varEmergencyPhoneNumber
+      prompt: What phone number can the operations team use to reach you?
+      entity: PhoneNumberPrebuiltEntity
+
+    - kind: Question
+      id: question_9U7ej9
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varEmergencyDescription
+      prompt: Please briefly describe what you are seeing, such as downed wire, sparks, smoke, fire, burning smell, or damaged equipment.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_M2He9A
+      input:
+        binding:
+          text: =Topic.varHazardLocation
+          text_1: =Topic.varEmergencyPhoneNumber
+          text_2: =Topic.varEmergencyDescription
+          text_3: webchat
+
+      output:
+        binding:
+          escalationcreated: Topic.escalationCreated
+          operationalertstatus: Topic.operationAlertStatus
+          responsemessage: Topic.responseMessage
+          ticketnumber: Topic.ticketNumber
+
+      flowId: 1e9ecc5c-6558-f111-bec7-70a8a5b1b5bb
+
+    - kind: SendActivity
+      id: sendActivity_1dzJEl
+      activity: "{Topic.responseMessage}"
+
+inputType: {}
+outputType: {}

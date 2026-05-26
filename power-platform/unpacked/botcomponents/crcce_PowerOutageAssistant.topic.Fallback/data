@@ -1,0 +1,30 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_LktzXw
+      conditions:
+        - id: conditionItem_tlGIVo
+          condition: =System.FallbackCount < 3
+          actions:
+            - kind: SendActivity
+              id: sendMessage_QZreqo
+              activity: |-
+                I'm sorry, I didn't quite understand that. I'm the Power Outage Assistant, and I can help only with power outage and electrical service topics.
+
+                I can help you:
+                - Check outage status in your area
+                - Report a new power outage
+                - Check an existing outage ticket
+                - Review planned maintenance information
+                - Handle safety emergencies such as downed wires, sparks, fire, or smoke
+                - Request support from a live agent
+
+                How can I help you today?
+
+      elseActions:
+        - kind: BeginDialog
+          id: 5aXj5M
+          dialog: crcce_PowerOutageAssistant.topic.Escalate

@@ -1,0 +1,181 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powervirtualagents": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedpowervirtualagents_6e8b3"
+        },
+        "api": {
+          "name": "shared_powervirtualagents"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedcommondataserviceforapps_816e4"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "149d5267-5a42-4b44-8c33-9651ba587043"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "lookupInput",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Outage lookup input from Copilot Studio",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_1": {
+                  "title": "channel",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input: Source channel, such as web chat, Teams, mobile, or call center",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text",
+                "text_1"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_powervirtualagents']['connectionId']"
+              }
+            },
+            "operationId": "PowerVirtualAgents",
+            "parameters": {}
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {
+            "Add_a_new_row": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "17768b73-6af8-46f2-a57b-563ff682380e"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "outagefound": "@{true}",
+              "outagestatus": "Crew Assigned",
+              "restorationeta": "Mock response - live outage API not connected yet",
+              "crewstatus": "Crew Assigned",
+              "ticketnumber": "MOCK-OUT-1001",
+              "responsemessage": "@{outputs('responseMessage')}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "outagefound": {
+                  "title": "outageFound",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "outagestatus": {
+                  "title": "outageStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "restorationeta": {
+                  "title": "restorationETA",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "crewstatus": {
+                  "title": "crewStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "ticketnumber": {
+                  "title": "ticketNumber",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "responsemessage": {
+                  "title": "responseMessage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Add_a_new_row": {
+          "runAfter": {
+            "responseMessage": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cd761022-6308-4a38-ae88-ef7494da77da"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "oa_customerinquiries",
+              "item/oa_flowname": "PA_CheckOutageStatus",
+              "item/oa_flowstatus": "Success",
+              "item/oa_inputchannel": "Web Chat",
+              "item/oa_inquiryid": "INQ-MOCK-1001",
+              "item/oa_intent": "Check Outage Status",
+              "item/oa_requestsummary": "@triggerBody()['text']",
+              "item/oa_responsesummary": "@outputs('responseMessage')"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "responseMessage": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "2c5a928b-c054-444d-b254-e1f2c0957de1"
+          },
+          "type": "Compose",
+          "inputs": "Mock outage response returned from PA_CheckOutageStatus. Live outage API is not connected yet."
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,10 @@
+<botcomponent schemaname="crcce_PowerOutageAssistant.topic.EscalatetoAgent">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Escalate to Agent</name>
+  <parentbotid>
+    <schemaname>crcce_PowerOutageAssistant</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

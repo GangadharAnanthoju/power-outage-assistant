@@ -1,0 +1,40 @@
+kind: AdaptiveDialog
+modelDescription: Use this topic when the user wants to check whether there is a power outage in their area or asks when power will be restored. This includes requests with a ZIP code, service address, account number, or phrases such as power is out, outage near me, no electricity, lights are out, or restoration time.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: question_l2uKGT
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varOutageLookupInput
+      prompt: I can check outage status for your area. Please provide your ZIP code, service address, or account number.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_Z7qX1a
+      input:
+        binding:
+          text: =Topic.varOutageLookupInput
+          text_1: webchat
+
+      output:
+        binding:
+          crewstatus: Topic.crewStatus
+          outagefound: Topic.outageFound
+          outagestatus: Topic.outageStatus
+          responsemessage: Topic.responseMessage
+          restorationeta: Topic.restorationETA
+          ticketnumber: Topic.ticketNumber
+
+      flowId: 58fc2497-5358-f111-bec7-70a8a5b1b5bb
+
+    - kind: SendActivity
+      id: sendActivity_IEHlXH
+      activity: "{Topic.responseMessage}"
+
+inputType: {}
+outputType: {}

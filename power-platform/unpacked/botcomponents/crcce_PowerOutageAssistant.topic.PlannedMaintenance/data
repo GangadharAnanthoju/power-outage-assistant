@@ -1,0 +1,38 @@
+kind: AdaptiveDialog
+modelDescription: Use this topic when the user asks about planned maintenance, scheduled outages, maintenance work, service interruptions, or whether power will be temporarily turned off for maintenance in their area. This topic collects a ZIP code or service address before checking planned maintenance information.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: question_qJt3MI
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varMaintenanceLookupInput
+      prompt: I can help check planned maintenance information. Please provide your ZIP code or service address.
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_mhZt29
+      input:
+        binding:
+          text: =Topic.varMaintenanceLookupInput
+          text_1: webchat
+
+      output:
+        binding:
+          maintenancefound: Topic.maintenanceFound
+          maintenancestatus: Topic.maintenanceStatus
+          responsemessage: Topic.responseMessage
+          scheduledwindow: Topic.scheduledWindow
+
+      flowId: 7994cf01-6f58-f111-bec7-70a8a5b1b5bb
+
+    - kind: SendActivity
+      id: sendActivity_UyzBwo
+      activity: "{Topic.responseMessage}"
+
+inputType: {}
+outputType: {}

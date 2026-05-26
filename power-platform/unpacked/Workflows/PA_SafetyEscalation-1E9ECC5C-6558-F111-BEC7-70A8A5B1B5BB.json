@@ -1,0 +1,176 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powervirtualagents": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedpowervirtualagents_6e8b3"
+        },
+        "api": {
+          "name": "shared_powervirtualagents"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedcommondataserviceforapps_816e4"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "88493576-e931-4b70-afef-cd4c7b16f829"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text_1": {
+                  "title": "emergencyPhoneNumber",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Phone number for operations team follow-up",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "emergencyDescription",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Description of the hazard, such as downed wire, sparks, smoke, fire, burning smell, or damaged equipment",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text": {
+                  "title": "hazardLocation",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Location of the electrical safety hazard",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_3": {
+                  "title": "channel",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "where the safety escalation request came from, such as web chat, Microsoft Teams, mobile app, call center, or agent desktop.",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text_1",
+                "text_2",
+                "text",
+                "text_3"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_powervirtualagents']['connectionId']"
+              }
+            },
+            "operationId": "PowerVirtualAgents",
+            "parameters": {}
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {
+            "Add_a_new_row": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e72d8098-27ef-48f9-8c41-53711f597278"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "escalationcreated": "@{true}",
+              "ticketnumber": "MOCK-EMERG-3001",
+              "operationalertstatus": "Mock alert only - operations team notification not connected yet",
+              "responsemessage": "Mock emergency escalation created by PA_SafetyEscalation. Reference number: MOCK-EMERG-3001. Operations alerting is not connected yet. If there is immediate danger, call 911 and stay away from the hazard."
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "escalationcreated": {
+                  "title": "escalationCreated",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "ticketnumber": {
+                  "title": "ticketNumber",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "operationalertstatus": {
+                  "title": "operationAlertStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "responsemessage": {
+                  "title": "responseMessage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Add_a_new_row": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "8e3001be-c34c-4fa7-9eb4-fb68d77ab5a8"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "oa_escalationqueues",
+              "item/oa_assignedgroup": "Operations",
+              "item/oa_description": "@triggerBody()['text_2']",
+              "item/oa_escalationid": "MOCK-EMERG-3001",
+              "item/oa_escalationtype": 100000000,
+              "item/oa_hazardlocation": "@triggerBody()['text']",
+              "item/oa_phonenumber": "@triggerBody()['text_1']",
+              "item/oa_priority": 100000001,
+              "item/oa_source": "@triggerBody()['text_3']",
+              "item/oa_status": 100000000,
+              "item/oa_ticketnumber": "MOCK-EMERG-3001"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

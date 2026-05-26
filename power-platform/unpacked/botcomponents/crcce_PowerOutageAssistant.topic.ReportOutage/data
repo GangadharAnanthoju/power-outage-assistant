@@ -1,0 +1,100 @@
+kind: AdaptiveDialog
+modelDescription: Use this topic when the user wants to report a new power outage, says their power is out, says lights are out, or wants to create an outage ticket. This topic collects customer contact details, service address, outage type, and safety concerns before calling the outage ticket creation flow.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: question_5sw0Rp
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varCustomerName
+      prompt: I can help report your power outage. What is your full name?
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_aUKx9F
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varPhoneNumber
+      prompt: What phone number can we use for updates?
+      entity: PhoneNumberPrebuiltEntity
+
+    - kind: Question
+      id: question_iMuHGf
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varEmail
+      prompt: " What email address should we use for confirmation?"
+      entity: EmailPrebuiltEntity
+
+    - kind: Question
+      id: question_7UQ9FV
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varServiceAddress
+      prompt: What is the service address where the outage is happening?
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_QvxVMB
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varZipCode
+      prompt: What ZIP code is this outage in?
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_5wrsKj
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varOutageType
+      prompt: " What type of outage are you experiencing?"
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: question_8JKX8H
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.varSafetyCondition
+      prompt: |-
+        Question:
+        Are there any safety concerns at your location, such as downed wires, sparks, smoke, fire, burning smell, or any other electrical hazards?
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_feOLgr
+      input:
+        binding:
+          text: =Topic.varCustomerName
+          text_1: =Topic.varPhoneNumber
+          text_2: =Topic.varEmail
+          text_3: =Topic.varServiceAddress
+          text_4: =Topic.varZipCode
+          text_5: =Topic.varOutageType
+          text_6: =Topic.varSafetyCondition
+
+      output:
+        binding:
+          notificationstatus: Topic.notificationStatus
+          responsemessage: Topic.responseMessage
+          ticketcreated: Topic.ticketCreated
+          ticketnumber: Topic.ticketNumber
+          ticketstatus: Topic.ticketStatus
+
+      flowId: 4b8d66d7-5958-f111-bec7-70a8a5b1b5bb
+
+    - kind: SendActivity
+      id: sendActivity_r00ZWg
+      activity: "{Topic.responseMessage}"
+
+inputType: {}
+outputType: {}

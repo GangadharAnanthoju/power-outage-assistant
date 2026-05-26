@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_oa_botauditlog" />
+  <EntityRelationship Name="business_unit_oa_customerinquiry" />
+  <EntityRelationship Name="business_unit_oa_escalationqueue" />
+  <EntityRelationship Name="business_unit_oa_notificationlog" />
+  <EntityRelationship Name="business_unit_oa_outageticket" />
+  <EntityRelationship Name="lk_oa_botauditlog_createdby" />
+  <EntityRelationship Name="lk_oa_botauditlog_modifiedby" />
+  <EntityRelationship Name="lk_oa_customerinquiry_createdby" />
+  <EntityRelationship Name="lk_oa_customerinquiry_modifiedby" />
+  <EntityRelationship Name="lk_oa_escalationqueue_createdby" />
+  <EntityRelationship Name="lk_oa_escalationqueue_modifiedby" />
+  <EntityRelationship Name="lk_oa_notificationlog_createdby" />
+  <EntityRelationship Name="lk_oa_notificationlog_modifiedby" />
+  <EntityRelationship Name="lk_oa_outageticket_createdby" />
+  <EntityRelationship Name="lk_oa_outageticket_modifiedby" />
+  <EntityRelationship Name="owner_oa_botauditlog" />
+  <EntityRelationship Name="owner_oa_customerinquiry" />
+  <EntityRelationship Name="owner_oa_escalationqueue" />
+  <EntityRelationship Name="owner_oa_notificationlog" />
+  <EntityRelationship Name="owner_oa_outageticket" />
+  <EntityRelationship Name="team_oa_botauditlog" />
+  <EntityRelationship Name="team_oa_customerinquiry" />
+  <EntityRelationship Name="team_oa_escalationqueue" />
+  <EntityRelationship Name="team_oa_notificationlog" />
+  <EntityRelationship Name="team_oa_outageticket" />
+  <EntityRelationship Name="user_oa_botauditlog" />
+  <EntityRelationship Name="user_oa_customerinquiry" />
+  <EntityRelationship Name="user_oa_escalationqueue" />
+  <EntityRelationship Name="user_oa_notificationlog" />
+  <EntityRelationship Name="user_oa_outageticket" />
+</EntityRelationships>

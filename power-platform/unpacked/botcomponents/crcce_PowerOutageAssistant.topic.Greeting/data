@@ -1,0 +1,25 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Good afternoon
+      - Good morning
+      - Hello
+      - Hey
+      - Hi
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_abmysR
+      activity:
+        text:
+          - `Hi, I am Power Outage Assistant. I can help you check outage status, report a power outage, check an existing ticket, or get help with an electrical safety concern.`
+        speak:
+          - Hello, <break strength="medium" /> how can I help?
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_01At22

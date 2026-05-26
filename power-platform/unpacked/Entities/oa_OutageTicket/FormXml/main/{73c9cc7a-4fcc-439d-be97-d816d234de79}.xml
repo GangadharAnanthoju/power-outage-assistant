@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{73c9cc7a-4fcc-439d-be97-d816d234de79}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{78A6B578-8BAF-4FFB-BFF2-9A69D28B142E}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{B291D404-6871-4C9D-86E7-E13A07AADF94}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{95D8D098-D1B3-4F75-B9F8-ACD573FA2F77}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="oa_ticketnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="oa_TicketNumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{E7EA8518-EB14-4848-B283-10CEC2693B95}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{39374216-443a-467c-915b-f36cf164c24e}">
+                        <labels>
+                          <label description="Customer Name" languagecode="1033" />
+                        </labels>
+                        <control id="oa_customername" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_customername" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{753c9a80-fd9c-4c8b-b4c3-6d3ef9fd89e7}">
+                        <labels>
+                          <label description="Phone Number" languagecode="1033" />
+                        </labels>
+                        <control id="oa_phonenumber" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_phonenumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9577b083-4c53-4bce-bd73-d44b780febbf}">
+                        <labels>
+                          <label description="Email" languagecode="1033" />
+                        </labels>
+                        <control id="oa_email" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_email" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{45d06435-1f8a-45b0-9dec-700c5d737ed6}">
+                        <labels>
+                          <label description="Service Address" languagecode="1033" />
+                        </labels>
+                        <control id="oa_serviceaddress" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_serviceaddress" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9fa58699-5729-4302-be0f-fa3e2c76bab4}">
+                        <labels>
+                          <label description="ZIP Code" languagecode="1033" />
+                        </labels>
+                        <control id="oa_zipcode" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_zipcode" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fec22627-30cf-4689-af1d-26902a6af782}">
+                        <labels>
+                          <label description="Outage Type" languagecode="1033" />
+                        </labels>
+                        <control id="oa_outagetype" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_outagetype" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6f9e9a38-c678-4b4e-b083-8f1e582ecdcb}">
+                        <labels>
+                          <label description="Safety Condition" languagecode="1033" />
+                        </labels>
+                        <control id="oa_safetycondition" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="oa_safetycondition" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{10a4fc8f-ff9b-4083-b057-1b187742fe14}">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="oa_priority" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="oa_priority" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8eb5e967-d002-4b28-b3ab-18b3862c27d6}">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="oa_status" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="oa_status" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

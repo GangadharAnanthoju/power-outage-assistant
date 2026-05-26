@@ -1,0 +1,329 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_powervirtualagents": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedpowervirtualagents_6e8b3"
+        },
+        "api": {
+          "name": "shared_powervirtualagents"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "oa_sharedcommondataserviceforapps_816e4"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "bd26a06e-8e93-4917-99c0-200923427c88"
+          },
+          "type": "Request",
+          "kind": "ApiConnection",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text_1": {
+                  "title": "phoneNumber",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Customer phone number for outage updates",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "email",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Customer email address for confirmation",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_3": {
+                  "title": "serviceAddress",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Service address where the outage is occurring",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_4": {
+                  "title": "zipCode",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "ZIP code where the outage is occurring",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_5": {
+                  "title": "outageType",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Type of outage reported by the customer",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_6": {
+                  "title": "safetyCondition",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Safety concerns reported by the customer",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text": {
+                  "title": "customerName",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Customer full name collected by Copilot Studio",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text_1",
+                "text_2",
+                "text_3",
+                "text_4",
+                "text_5",
+                "text_6",
+                "text"
+              ]
+            },
+            "host": {
+              "connection": {
+                "name": "@parameters('$connections')['shared_powervirtualagents']['connectionId']"
+              }
+            },
+            "operationId": "PowerVirtualAgents",
+            "parameters": {}
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "actions": {
+            "Add_a_new_row_in_Outage_Tickets": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "ee23b977-1593-44e9-8637-87b8462c6ec3"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "oa_outagetickets",
+                  "item/oa_customername": "@triggerBody()['text']",
+                  "item/oa_email": "@triggerBody()['text_2']",
+                  "item/oa_outagetype": "@triggerBody()['text_5']",
+                  "item/oa_phonenumber": "@triggerBody()['text_1']",
+                  "item/oa_priority": 100000000,
+                  "item/oa_safetycondition": "@triggerBody()['text_6']",
+                  "item/oa_serviceaddress": "@triggerBody()['text_3']",
+                  "item/oa_source": 100000000,
+                  "item/oa_status": 100000000,
+                  "item/statuscode": 1,
+                  "item/oa_ticketnumber": "MOCK-OUT-2001",
+                  "item/oa_zipcode": "@triggerBody()['text_4']"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Add_a_new_row_in_Notification_Log": {
+              "runAfter": {
+                "Add_a_new_row_in_Outage_Tickets": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "aab312e4-10ce-4b44-9605-80ae9fcc62d4"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "oa_notificationlogs",
+                  "item/oa_channel": 100000000,
+                  "item/oa_flowname": "PA_CreateOutageTicket",
+                  "item/oa_messagesummary": "Mock confirmation notification for outage ticket MOCK-OUT-2001",
+                  "item/oa_notificationid": "MOCK-NOTIF-2001",
+                  "item/oa_recipient": "@triggerBody()['text_2']",
+                  "item/oa_source": "Web Chat",
+                  "item/oa_status": 100000003,
+                  "item/oa_ticketnumber": "MOCK-NOTIF-2001"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            },
+            "Add_a_new_row_in_Bot_Audit_Log": {
+              "runAfter": {
+                "Add_a_new_row_in_Notification_Log": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c90ecdc9-9a76-4443-ae9d-8738ea7309bd"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "oa_botauditlogs",
+                  "item/oa_auditid": "AUDIT-MOCK-2001",
+                  "item/oa_eventtype": "Ticket Creation Mock",
+                  "item/oa_flowname": "PA_CreateOutageTicket",
+                  "item/oa_inputsummary": " Report Outage inputs captured by PA_CreateOutageTicket",
+                  "item/oa_outputsummary": "@variables('varResponseMessage')",
+                  "item/oa_source": "Web Chat",
+                  "item/oa_status": "Success",
+                  "item/oa_topicname": "Report Outage"
+                },
+                "authentication": {
+                  "type": "Raw",
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e32fe905-ace5-4c20-a72f-15f01081c9f3"
+          },
+          "type": "Scope"
+        },
+        "Catch": {
+          "actions": {
+            "Set_variable": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "09da15c4-ee6e-4627-ac26-5f3159426382"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "varResponseMessage",
+                "value": "I could not create the outage ticket right now. Please try again shortly or contact customer support. If this is a safety emergency, call 911 immediately."
+              }
+            }
+          },
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "Skipped",
+              "TimedOut"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "38645cb5-7e0a-48f9-bacf-00a6e5b2051a"
+          },
+          "type": "Scope"
+        },
+        "Initialize_variable": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6ed58bb9-e961-4165-a1eb-d267536eb22b"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "varResponseMessage",
+                "type": "string",
+                "value": "Mock outage ticket created by PA_CreateOutageTicket. Ticket number: MOCK-OUT-2001. Live ticketing API is not connected yet."
+              }
+            ]
+          }
+        },
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {
+            "Catch": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2a83f308-64ff-4e14-9c5e-e5015593f5a4"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "ticketcreated": "@{true}",
+              "ticketnumber": "MOCK-OUT-2001",
+              "ticketstatus": "Created",
+              "notificationstatus": "Not sent - mock flow only",
+              "responsemessage": "@variables('varResponseMessage')"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ticketcreated": {
+                  "title": "ticketCreated",
+                  "x-ms-dynamically-added": true,
+                  "type": "boolean"
+                },
+                "ticketnumber": {
+                  "title": "ticketNumber",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "ticketstatus": {
+                  "title": "ticketStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "notificationstatus": {
+                  "title": "notificationStatus",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "responsemessage": {
+                  "title": "responseMessage",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

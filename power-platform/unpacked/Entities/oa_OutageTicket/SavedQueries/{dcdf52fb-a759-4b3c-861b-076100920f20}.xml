@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{dcdf52fb-a759-4b3c-861b-076100920f20}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="oa_ticketnumber" select="1" icon="1" preview="1">
+        <row name="result" id="oa_outageticketid">
+          <cell name="oa_ticketnumber" width="300" />
+          <cell name="oa_customername" width="150" />
+          <cell name="oa_phonenumber" width="150" />
+          <cell name="oa_email" width="150" />
+          <cell name="oa_serviceaddress" width="150" />
+          <cell name="oa_zipcode" width="150" />
+          <cell name="oa_outagetype" width="150" />
+          <cell name="oa_safetycondition" width="150" />
+          <cell name="oa_priority" width="150" />
+          <cell name="oa_status" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="oa_outageticket">
+          <attribute name="oa_outageticketid" />
+          <attribute name="oa_ticketnumber" />
+          <attribute name="createdon" />
+          <order attribute="oa_ticketnumber" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="oa_customername" />
+          <attribute name="oa_phonenumber" />
+          <attribute name="oa_email" />
+          <attribute name="oa_serviceaddress" />
+          <attribute name="oa_zipcode" />
+          <attribute name="oa_outagetype" />
+          <attribute name="oa_safetycondition" />
+          <attribute name="oa_priority" />
+          <attribute name="oa_status" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Outage Tickets" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
